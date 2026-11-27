@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+/* Map role tokens into Tailwind utilities (bg-surface-1, text-fg-muted, border-sim, fill-tumour, ...). */
+@theme inline {
+  --color-canvas: var(--ot-canvas);
+  --color-viewport: var(--ot-viewport);
+  --color-surface-1: var(--ot-surface-1);
+  --color-surface-2: var(--ot-surface-2);
+  --color-surface-3: var(--ot-surface-3);
+  --color-border: var(--ot-border);
+  --color-border-strong: var(--ot-border-strong);
+  --color-fg: var(--ot-text-1);
+  --color-fg-muted: var(--ot-text-2);
+  --color-fg-subtle: var(--ot-text-3);
+
+  --color-accent: var(--ot-accent);
+  --color-accent-strong: var(--ot-accent-strong);
+  --color-on-accent: var(--ot-on-accent);
+
+  --color-ok: var(--ot-ok);
+  --color-warn: var(--ot-warn);
+  --color-danger: var(--ot-danger);
+  --color-info: var(--ot-info);
+
+  --color-acquired: var(--ot-acquired);
+  --color-interp: var(--ot-interp);
+  --color-sim: var(--ot-sim);
+  --color-sim-label: var(--ot-sim-label);
+  --color-sim-fg: var(--ot-sim-fg);
+  --color-sim-surface: var(--ot-sim-surface);
+
+  --color-tumour: var(--ot-tumour);
+  --color-fgt: var(--ot-fgt);
+  --color-node: var(--ot-node);
+}
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Compact type scale, base 13px */
+  --text-xs: 11px;
+  --text-xs--line-height: 16px;
+  --text-sm: 12px;
+  --text-sm--line-height: 16px;
+  --text-base: 13px;
+  --text-base--line-height: 20px;
+  --text-md: 15px;
+  --text-md--line-height: 22px;
+  --text-lg: 18px;
+  --text-lg--line-height: 24px;
+  --text-metric: 22px;
+  --text-metric--line-height: 28px;
+
+  --radius-control: 3px;
+  --radius-panel: 6px;
+}
+
+/* Uppercase micro-label: badges, overlay text, section titles */
+@utility caps {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 45° hatch that marks simulated content (SR-1) */
+@utility hatch-sim {
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--ot-sim) 32%, transparent) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--ot-canvas);
+    color: var(--ot-text-1);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ot-accent);
+    outline-offset: 1px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

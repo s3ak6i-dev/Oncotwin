@@ -1,0 +1,41 @@
+/*
+ * OncoTwin design tokens — see docs/design-language.md.
+ * Named by role, not colour, so a light theme can later override them.
+ */
+:root {
+  /* Neutrals */
+  --ot-canvas: #0a0d12;
+  --ot-viewport: #000000;
+  --ot-surface-1: #11161d;
+  --ot-surface-2: #171d26;
+  --ot-surface-3: #1e2530;
+  --ot-border: #2a3442;
+  --ot-border-strong: #3a4656;
+  --ot-text-1: #e6eaf0;
+  --ot-text-2: #9aa6b5;
+  --ot-text-3: #7f8b9b;
+
+  /* Accent: interaction only, never data */
+  --ot-accent: #2dd4bf;
+  --ot-accent-strong: #14b8a6;
+  --ot-on-accent: #04201c;
+
+  /* Status: always paired with icon + text */
+  --ot-ok: #4ade80;
+  --ot-warn: #fbbf24;
+  --ot-danger: #f87171;
+  --ot-info: #60a5fa;
+
+  /* Data provenance */
+  --ot-acquired: #e6eaf0;
+  --ot-interp: #94a3b8;
+  --ot-sim: #a78bfa;
+  --ot-sim-label: #c4b5fd;
+  --ot-sim-fg: #ddd6fe;
+  --ot-sim-surface: #1a1530;
+
+  /* Anatomy overlays */
+  --ot-tumour: #ff5a4e;
+  --ot-fgt: #e8b04a;
+  --ot-node: #4fc3f7;
+}

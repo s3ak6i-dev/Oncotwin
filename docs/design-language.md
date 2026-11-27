@@ -172,7 +172,7 @@ Scale (compact, base 13px):
 
 ## 9. Implementation notes
 
-- Tokens live as CSS custom properties (`--ot-surface-1`, ...) and are mapped into the Tailwind theme. Components are built on Radix primitives (shadcn/ui pattern) and restyled to these tokens.
+- Tokens live as CSS custom properties (`--ot-surface-1`, ...) in `web/src/styles/tokens.css` and are mapped into the Tailwind theme (text tokens become `fg`, `fg-muted`, `fg-subtle`; see `web/README.md`). Components are built on Radix primitives (shadcn/ui pattern) and restyled to these tokens.
 - Cornerstone3D and VTK.js overlay colours read from the same tokens, so a theme change reaches the viewports too.
 - A light theme for tumour-board projection and PDF export is planned later; tokens are named by role, not by colour, so it can be added without renaming anything.
 - A visual regression test confirms that simulated content always renders with its label and hatch (TRD §13).
