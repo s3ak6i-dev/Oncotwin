@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oncotwin-ml"
+version = "0.1.0"
+description = "OncoTwin ML pipeline: open-data breast DCE-MRI segmentation (nnU-Net v2) and pCR prediction. Research prototype, not for clinical use."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Apache-2.0" }
+# Every dependency is OSI-licensed open source (licence in the comment).
+# torch is deliberately NOT listed here: install the right wheel first (see README):
+#   CPU (laptop):        pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   Intel XPU (laptop):  pip install torch --index-url https://download.pytorch.org/whl/xpu
+#   CUDA (Colab/Linux):  preinstalled on Colab, else https://download.pytorch.org/whl/cu124
+dependencies = [
+    "numpy>=1.26",            # BSD-3
+    "pandas>=2.2",            # BSD-3
+    "openpyxl>=3.1",          # MIT (clinical XLSX)
+    "SimpleITK>=2.4",         # Apache-2.0
+    "pydicom>=3.0",           # MIT
+    "highdicom>=0.23",        # MIT (DICOM SEG)
+    "nnunetv2>=2.6",          # Apache-2.0
+    "scikit-learn>=1.5",      # BSD-3
+    "lightgbm>=4.5",          # MIT
+    "scipy>=1.13",            # BSD-3
+    "requests>=2.32",         # Apache-2.0 (TCIA REST fallback)
+    "idc-index>=0.13.5",      # MIT
+]
+
+[project.optional-dependencies]
+openvino = [
+    "onnx>=1.17",             # Apache-2.0
+    "openvino>=2025.0",       # Apache-2.0
+]
+tracking = ["mlflow>=2.18"]   # Apache-2.0
+dev = ["pytest>=8.3", "ruff>=0.8"]  # MIT
+
+[project.scripts]
+oncotwin-ml = "oncotwin_ml.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["oncotwin_ml*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

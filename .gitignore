@@ -41,3 +41,6 @@ mlruns/
 *.pt
 *.pth
 *.ckpt
+
+# Python packaging
+*.egg-info/

@@ -1,0 +1,17 @@
+# Pins for Windows 11 machines with Smart App Control (SAC) ON.
+#
+# SAC blocks native extension DLLs (.pyd/.dll) that are unsigned and have no cloud
+# reputation yet. On 2026-11-27 the newest wheels of these packages were blocked
+# ("An Application Control policy has blocked this file"); the versions below loaded fine.
+# Use:  pip install -e ".[openvino,dev]" -c constraints-windows-sac.txt
+# Not needed on Linux / Colab.
+SimpleITK==2.4.1
+scipy==1.14.1
+scikit-learn==1.5.2
+scikit-image==0.25.2
+blosc2==3.3.4
+numexpr==2.10.2
+numpy==2.2.6
+# torch XPU wheels (download.pytorch.org/whl/xpu, 2.15.0+xpu) are blocked under SAC
+# (torch/lib/shm.dll, unsigned). Use the CPU wheel on such machines:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
