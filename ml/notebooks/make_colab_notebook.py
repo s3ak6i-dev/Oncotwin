@@ -75,7 +75,10 @@ else:
 import glob
 fold_dir = f"{os.environ['nnUNet_results']}/{DATASET}/{TRAINER}__nnUNetPlans__{CONFIG}/fold_{FOLD}"
 done = os.path.exists(f"{fold_dir}/checkpoint_final.pth")
-resume = "--c" if os.path.exists(f"{fold_dir}/checkpoint_latest.pth") and not done else ""
+# nnU-Net's --c resumes from checkpoint_latest.pth, or checkpoint_best.pth if no "latest" exists yet
+# (latest is only written every 50 epochs; best is updated whenever validation improves).
+has_ckpt = any(os.path.exists(f"{fold_dir}/{c}") for c in ("checkpoint_latest.pth", "checkpoint_best.pth"))
+resume = "--c" if has_ckpt and not done else ""
 if done:
     print("fold", FOLD, "already finished")
 else:
