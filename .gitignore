@@ -1,0 +1,43 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Medical imaging data: never commit (PHI risk, and large)
+data/
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+
+# ML artefacts
+mlruns/
+*.pt
+*.pth
+*.ckpt
